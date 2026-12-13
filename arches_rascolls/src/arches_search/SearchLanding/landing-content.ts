@@ -18,19 +18,6 @@ export function useLandingContent(): {
             subtitle: $gettext(
                 "Search across %{total} resources — collection items, people, places, and more.",
             ),
-            aboutIcon: "pi pi-info-circle",
-            aboutHeading: $gettext("About the Collection"),
-            aboutBody: [
-                $gettext(
-                    "The Arches Reference and Sample Collections (RASCOLL) is a digital catalogue of conservation science materials assembled at the Straus Center for Conservation and Technical Studies at Harvard Art Museums. The database brings together over 15,000 records documenting pigments, binding media, minerals, resins, and other physical reference specimens, alongside the people, institutions, archival texts, and geographic places associated with them.",
-                ),
-                $gettext(
-                    "The collection has its roots in the early twentieth century, drawing heavily on the Forbes Collection — a foundational set of reference specimens donated by Edward Waldo Forbes and colleagues beginning in the 1910s and 1920s. Since then, the holdings have grown through gifts, field acquisitions, and systematic sampling programs, making RASCOLL one of the most comprehensive records of conservation reference materials in North America.",
-                ),
-                $gettext(
-                    "Records are managed using the Arches Heritage Data Management Platform and linked across resource types — connecting a pigment sample to its mineral source, the conservator who catalogued it, the collection it belongs to, and the technical literature that describes it. Use the search tools above to explore by resource type, geographic location, or your saved queries.",
-                ),
-            ],
         },
         tabs: [
             {
