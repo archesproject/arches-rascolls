@@ -19,6 +19,7 @@ import type { FeaturedItem } from "@/arches_rascolls/SearchLanding/types.ts";
 import type { GraphModel } from "@/arches_search/AdvancedSearch/types.ts";
 
 const DEFAULT_FEATURED_ITEM_ICON = "pi-star";
+const MAX_FEATURED_ITEM_COUNTS_IN_FLIGHT = 3;
 
 const { $gettext } = useGettext();
 const router = useRouter();
@@ -26,7 +27,6 @@ const router = useRouter();
 const featuredItems = ref<FeaturedItem[]>([]);
 const hasLoadError = ref(false);
 const featuredItemCounts = ref<Record<string, number | null>>({});
-const featuredItemCountsLoaded = ref(false);
 const resourceTypesBySlug = ref<Record<string, GraphModel>>({});
 
 const featuredItemGraphs = computed<Record<string, GraphModel[]>>(() =>
@@ -61,17 +61,34 @@ async function loadFeaturedItems(): Promise<void> {
 }
 
 async function loadFeaturedItemCounts(): Promise<void> {
+    const uncountedFeaturedItems = [...featuredItems.value];
+    await Promise.all(
+        Array.from({ length: MAX_FEATURED_ITEM_COUNTS_IN_FLIGHT }, () =>
+            countFeaturedItemsInTurn(uncountedFeaturedItems),
+        ),
+    );
+}
+
+async function countFeaturedItemsInTurn(
+    uncountedFeaturedItems: FeaturedItem[],
+): Promise<void> {
+    let featuredItem = uncountedFeaturedItems.shift();
+    while (featuredItem) {
+        await loadFeaturedItemCount(featuredItem);
+        featuredItem = uncountedFeaturedItems.shift();
+    }
+}
+
+async function loadFeaturedItemCount(
+    featuredItem: FeaturedItem,
+): Promise<void> {
     try {
-        featuredItemCounts.value = await fetchFeaturedItemCounts(
-            featuredItems.value,
-        );
+        const counts = await fetchFeaturedItemCounts([featuredItem]);
+        featuredItemCounts.value[featuredItem.id] =
+            counts[featuredItem.id] ?? null;
     } catch (error) {
         console.error(error);
-        featuredItemCounts.value = Object.fromEntries(
-            featuredItems.value.map((featuredItem) => [featuredItem.id, null]),
-        );
-    } finally {
-        featuredItemCountsLoaded.value = true;
+        featuredItemCounts.value[featuredItem.id] = null;
     }
 }
 
@@ -133,7 +150,7 @@ function getFeaturedItemIconStyle(
                     <div class="featured-item-identity">
                         <div class="featured-item-count">
                             <Skeleton
-                                v-if="!featuredItemCountsLoaded"
+                                v-if="!(featuredItem.id in featuredItemCounts)"
                                 width="4rem"
                                 height="2.2rem"
                             />
