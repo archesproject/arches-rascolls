@@ -18,6 +18,7 @@ export function useLandingContent(): {
             subtitle: $gettext(
                 "Search across %{total} resources — collection items, people, places, and more.",
             ),
+            searchPlaceholder: $gettext("Find an item, sample, supplier…"),
         },
         tabs: [
             {
