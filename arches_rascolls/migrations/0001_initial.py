@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
 
     initial = True
     dependencies = [
-        ("models", "11499_add_editlog_resourceinstance_idx"),
+        ("models", "8_2_0_migrations"),
     ]
 
     def add_map_layers(apps, schema_editor):
