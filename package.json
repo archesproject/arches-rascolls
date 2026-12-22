@@ -20,7 +20,7 @@
         "vitest": "vitest --run --coverage"
     },
     "dependencies": {
-        "arches": "archesproject/arches#semver:^v8.2.0-alpha.29",
+        "arches": "archesproject/arches#semver:^v8.2.0-beta.0",
         "arches-modular-reports": "archesproject/arches-modular-reports#semver:^v2.1.0-alpha.7",
         "arches-search": "archesproject/arches-search#semver:^v0.1.0-alpha.25"
     },
