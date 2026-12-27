@@ -626,6 +626,15 @@ BASEMAPS = [
         "type": "xyz",
         "iconclass": "fa fa-map",
     },
+    {
+        "name": "maptoolkit_dark",
+        "title": "Dark",
+        "url": "https://styles.maptoolkit.org/dark.json",
+        "attribution": "Tiles by <a href='https://maptoolkit.org/'>Maptoolkit</a>",
+        "addtomap": False,
+        "type": "xyz",
+        "iconclass": "fa fa-map",
+    },
 ]
 
 RENDERERS = [
