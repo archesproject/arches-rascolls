@@ -192,10 +192,6 @@ function getFeaturedItemIconStyle(
 </template>
 
 <style scoped>
-.featured-items-tab {
-    --arches-search-featured-card-radius: 1.2rem;
-}
-
 .featured-items-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
@@ -209,8 +205,8 @@ function getFeaturedItemIconStyle(
     justify-content: flex-start !important;
     gap: 1rem;
     padding: 1.6rem 1.8rem 2rem;
-    border: 0.1rem solid var(--arches-search-card-border);
-    border-radius: var(--arches-search-featured-card-radius);
+    border: 0.15rem solid var(--arches-search-card-border);
+    border-radius: var(--arches-search-model-card-radius);
     background: var(--arches-search-card-bg);
     color: var(--p-text-color) !important;
     text-align: left;
